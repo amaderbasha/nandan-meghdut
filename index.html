@@ -1445,6 +1445,15 @@ const persp=new THREE.PerspectiveCamera(34,1,0.5,4000), ortho=new THREE.Orthogra
 let cam=persp;
 const ctl=new THREE.OrbitControls(persp,canvas);ctl.enableDamping=true;ctl.dampingFactor=.12;ctl.screenSpacePanning=true;
 const octl=new THREE.OrbitControls(ortho,canvas);octl.enableDamping=true;octl.dampingFactor=.12;octl.screenSpacePanning=true;octl.enabled=false;
+ // 18 Dec (owner): the same drag rule and speed in every view - half a turn per window height; top-down plan spins flat
+ ctl.rotateSpeed=.5;octl.rotateSpeed=.5;
+ const topDown=()=>ui.view==='plan'&&ui.planAngle==='top'&&cam===ortho&&!(typeof WALK!=='undefined'&&WALK&&(WALK.on||WALK.pending));
+ {let spin=null;
+  canvas.addEventListener('pointerdown',e=>{if(!topDown()||(e.pointerType==='mouse'&&e.button!==0))return;if(spin){spin=null;return;}spin={id:e.pointerId,x:e.clientX};});
+  canvas.addEventListener('pointermove',e=>{if(!spin||spin.id!==e.pointerId||!topDown())return;const dx=e.clientX-spin.x;spin.x=e.clientX;
+   const a=dx*Math.PI/Math.max(canvas.clientHeight,1),u=ortho.up,c=Math.cos(a),s=Math.sin(a);ortho.up.set(u.x*c-u.z*s,0,u.x*s+u.z*c).normalize();ortho.lookAt(octl.target);});
+  const endSpin=e=>{if(spin&&spin.id===e.pointerId)spin=null;};canvas.addEventListener('pointerup',endSpin);canvas.addEventListener('pointercancel',endSpin);}
+
 const hemi=new THREE.HemisphereLight(0xf3f6fa,0xb7ad9e,.85);scene.add(hemi);
 const sun=new THREE.DirectionalLight(0xfff6e8,1.15);sun.castShadow=true;sun.shadow.mapSize.set(4096,4096);sun.shadow.bias=-0.0004;sun.shadow.normalBias=.04;
 const sc=sun.shadow.camera;sc.left=-75;sc.right=75;sc.top=95;sc.bottom=-95;sc.near=1;sc.far=600;scene.add(sun);scene.add(sun.target);
@@ -1720,6 +1729,7 @@ function setView(instant){if(WALK&&!WALK.keep&&!(WALK.pending&&ui.view==='plan')
   ortho.top=span/2;ortho.bottom=-span/2;ortho.left=-span*aspect/2;ortho.right=span*aspect/2;ortho.zoom=1;ortho.updateProjectionMatrix();
   pos=c.clone().addScaledVector(dir,900);ortho.up.copy(up);}
  if(instant||!cam.position.lengthSq()){anim=null;cam.position.copy(pos);(cam===persp?ctl:octl).target.copy(c);cam.up.copy(up);}else flyTo(pos,c,up);
+ octl.enableRotate=!(ui.view==='plan'&&ui.planAngle==='top');
  apply();labelText();
 }
 // ------------------------------------------------------------------ section cuts (owner model list)
@@ -2071,7 +2081,7 @@ var WALK=(()=>{
  let look=null;
  canvas.addEventListener('pointerdown',e=>{if(!W.on)return;look={id:e.pointerId,x:e.clientX,y:e.clientY};});
  canvas.addEventListener('pointermove',e=>{if(!W.on||!look||look.id!==e.pointerId)return;const dx=e.clientX-look.x,dy=e.clientY-look.y;look.x=e.clientX;look.y=e.clientY;
-  const k=(coarse?.006:.0045)*(34/persp.fov)*1.6;S.yaw+=dx*k;S.pitch=Math.max(-1.35,Math.min(1.35,S.pitch+dy*k));});
+  const k=Math.PI/Math.max(canvas.clientHeight,1);S.yaw-=dx*k;S.pitch=Math.max(-1.35,Math.min(1.35,S.pitch-dy*k));});
  const endLook=e=>{if(look&&look.id===e.pointerId)look=null;};canvas.addEventListener('pointerup',endLook);canvas.addEventListener('pointercancel',endLook);
  const J={id:null,x:0,y:0};
  function resetPad(){J.id=null;J.x=J.y=0;knob.style.transform='';}
