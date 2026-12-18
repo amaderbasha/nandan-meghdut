@@ -2706,8 +2706,8 @@ const STG=(()=>{
  const NXT={Foundation:'GF',GF:'1F','1F':'2F','2F':'3F','3F':'4F','4F':'5F','5F':'6F','6F':'7F','7F':'8F','8F':'Roof'};
  const E=(...p)=>{const out=p.filter(x=>x&&x[0]!=null).map(([k,s])=>[IX[k],s]);out.sort((a,b)=>a[0]-b[0]);if(!out.length)return null;out.push([out[out.length-1][0]+1,'done']);return out;};
  const ALWAYS=[[0,'done']];
- const CONTEXT=new Set(['Site — boundary and NW splay (indicative height)','Site — north 50 ft and west 30 ft road corridors','Site — north and west footpaths and corner splay','Site — road kerb edges']);
- const SITEWORKS=new Set(['Site — north and side paving','Site — 14 ft entrance ramp (+2 ft rise)','Site — driveway ramp traction strips','GF — West parking apron','GF — Parked vehicles (8 bays)','Guard room','GF guard-room wall infill','GF — Guard room floor slab','Guard room roof slab','GF — Entrance sliding & pedestrian gate','RWT-1 rainwater tank — E setback (1,500 L)']);
+ const CONTEXT=new Set(['Site — north 50 ft and west 30 ft road corridors','Site — north and west footpaths and corner splay','Site — road kerb edges']);
+ const SITEWORKS=new Set(['Site — boundary and NW splay (indicative height)','Site — north and side paving','Site — 14 ft entrance ramp (+2 ft rise)','Site — driveway ramp traction strips','GF — West parking apron','GF — Parked vehicles (8 bays)','Guard room','GF guard-room wall infill','GF — Guard room floor slab','Guard room roof slab','GF — Entrance sliding & pedestrian gate','RWT-1 rainwater tank — E setback (1,500 L)']);
  const WALLS=new Set([...allLeaves(walls).map(l=>l.name),'Fair-faced concrete','Glazing','Glazing — obscured (toilets)','Window frames']);
  const GROUND='Site — plot landscape and setback ground';const ROADS=new Set(['Site — north 50 ft and west 30 ft road corridors','Site — road kerb edges']);
  const DEF=defaultGates('architectural');
