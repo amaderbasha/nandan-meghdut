@@ -1964,7 +1964,7 @@ function readBox(label){const v=ax=>[+rngs[ax][0].value,+rngs[ax][1].value].sort
 kpReset.onclick=()=>{for(const ax of ['X','S','Z']){rngs[ax][0].value=RANGE[ax][0];rngs[ax][1].value=RANGE[ax][1];}readBox();setView();};kpFit.onclick=()=>setView();
 readBox();
 // --- appearance
-const app=section('Appearance',false);const ag=el('div','chips55');app.append(ag);
+const app=section('Appearance',false);const ag=el('div','chips55');ag.hidden=true;/* 20 Dec 10:20 owner: always on, tick boxes removed */app.append(ag);
 function tbtn(label,key,fn){const l=el('label','chk55');l.dataset.k=key;const c=el('input');c.type='checkbox';const upd=()=>{c.checked=!!ui[key];};c.onchange=()=>{ui[key]=c.checked;fn&&fn();};l.append(c,document.createTextNode(label));upd();ag.append(l);return upd;}
 tbtn('Concrete texture','tex',()=>{U.uGrain.value=ui.tex?1:0;});tbtn('Formwork marks','form',()=>{U.uForm.value=ui.form?1:0;});tbtn('Depth lighting','shadows',()=>{R.shadowMap.enabled=ui.shadows;sun.castShadow=ui.shadows;matCache.forEach(m=>m.needsUpdate=true);});tbtn('Wall edges','edges',()=>apply());
 const fwRow=el('div','row55');const fwl=el('label',null,'Formwork');const fws=el('select');[['subtle','Subtle'],['clear','Natural (recommended)'],['strong','High contrast']].forEach(([v,t])=>{const o=el('option',null,t);o.value=v;fws.append(o);});fws.value='clear';fws.onchange=()=>{U.uFormK.value={subtle:.3,clear:.55,strong:1}[fws.value];};fwRow.append(fwl,fws);app.append(fwRow);
