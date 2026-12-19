@@ -1967,7 +1967,7 @@ readBox();
 const app=section('Appearance',false);const ag=el('div','chips55');ag.hidden=true;/* 20 Dec 10:20 owner: always on, tick boxes removed */app.append(ag);
 function tbtn(label,key,fn){const l=el('label','chk55');l.dataset.k=key;const c=el('input');c.type='checkbox';const upd=()=>{c.checked=!!ui[key];};c.onchange=()=>{ui[key]=c.checked;fn&&fn();};l.append(c,document.createTextNode(label));upd();ag.append(l);return upd;}
 tbtn('Concrete texture','tex',()=>{U.uGrain.value=ui.tex?1:0;});tbtn('Formwork marks','form',()=>{U.uForm.value=ui.form?1:0;});tbtn('Depth lighting','shadows',()=>{R.shadowMap.enabled=ui.shadows;sun.castShadow=ui.shadows;matCache.forEach(m=>m.needsUpdate=true);});tbtn('Wall edges','edges',()=>apply());
-const fwRow=el('div','row55');const fwl=el('label',null,'Formwork');const fws=el('select');[['subtle','Subtle'],['clear','Natural (recommended)'],['strong','High contrast']].forEach(([v,t])=>{const o=el('option',null,t);o.value=v;fws.append(o);});fws.value='clear';fws.onchange=()=>{U.uFormK.value={subtle:.3,clear:.55,strong:1}[fws.value];};fwRow.append(fwl,fws);app.append(fwRow);
+const fwRow=el('div','row55');const fwl=el('label',null,'Formwork');const fws=el('select');[['subtle','Subtle'],['clear','Natural (recommended)'],['strong','High contrast']].forEach(([v,t])=>{const o=el('option',null,t);o.value=v;fws.append(o);});fws.value='clear';fws.onchange=()=>{U.uFormK.value={subtle:.3,clear:.55,strong:1}[fws.value];fwSync();};fwRow.append(fwl,fws);app.append(fwRow);/* 20 Dec 10:24 owner: tick-box style, Subtle removed */fws.hidden=true;const fwBox=el('div','chips55');const fwC={};for(const [v,t] of [['clear','Natural'],['strong','High contrast']]){const l=el('label','chk55');const c=el('input');c.type='checkbox';c.onchange=()=>{fws.value=c.checked?v:'clear';fws.onchange();};fwC[v]=c;l.append(c,document.createTextNode(t));fwBox.append(l);}fwRow.append(fwBox);function fwSync(){for(const v in fwC)fwC[v].checked=fws.value===v;}fwSync();
 const cbRow=el('div','row55');const cbl=el('label',null,'Colour by');const cbs=el('select');[['component','Component'],['storey','Storey'],['discipline','Discipline']].forEach(([v,t])=>{const o=el('option',null,t);o.value=v;cbs.append(o);});cbs.onchange=()=>{ui.colorBy=cbs.value;apply();};cbRow.append(cbl,cbs);app.append(cbRow);
 const lg=el('div','legend55');for(const s in PS){const sp=el('span');const i=el('i');i.style.background=PS[s][1];sp.append(i,document.createTextNode(PS[s][0]));lg.append(sp);}app.append(el('p','hint55','Plumbing colours'),lg);lg.dataset.plumb='1';
 // --- identification & display
@@ -2012,7 +2012,7 @@ function syncDup(){const rb=HOOK.rbOn(),S=ui.mode==='structural',A=ui.mode==='ar
  subSegs.structural.hidden=!S||rb;
  floorRow.hidden=rb||A;fchips.hidden=!A;setActive(fchips,ui.floor);
  if(rb){frRow.hidden=true;openTop.hidden=true;}
- fnd.parentElement.hidden=pano||ui.mode!=='plumbing';
+ fnd.parentElement.hidden=true;/* 20 Dec 10:21 owner: removed */
  stg.parentElement.hidden=pano||!A;
  kp.parentElement.hidden=pano||rb;
  app.parentElement.hidden=pano||rb;
@@ -3118,7 +3118,8 @@ if(ui.mode==='structural'&&!/(^|-)walls(-|$)/.test((location.hash||'').toLowerCa
  const _su2=syncUI;syncUI=function(){const r=_su2.apply(this,arguments);short();return r;};short();}
 
 // 20 Dec 08:51 (owner): a main tab always opens on that selection's default view
-{const SUB0={architectural:'real',structural:'all',plumbing:'all',staging:'stages'},GH0={architectural:false,structural:false,plumbing:true,staging:false};
+{const DET0=new Map([...document.querySelectorAll('#ui55 details,#rb55 details,#lp55 details')].map(d=>[d,d.open]));
+ const SUB0={architectural:'real',structural:'all',plumbing:'all',staging:'stages'},GH0={architectural:false,structural:false,plumbing:true,staging:false};
  let tabReset=false;const arm=e=>{if(e.target&&e.target.closest&&e.target.closest('button'))tabReset=true;};
  modeSeg.addEventListener('click',arm,true);mtabs.addEventListener('click',arm,true);
  const _m2=setMode;setMode=function(m,keep){if(!tabReset)return _m2(m,keep);tabReset=false;
@@ -3128,6 +3129,8 @@ if(ui.mode==='structural'&&!/(^|-)walls(-|$)/.test((location.hash||'').toLowerCa
   if(m==='staging'&&window.nmStaging)window.nmStaging.f=0;
   if(m==='architectural'&&typeof U!=='undefined'&&U.uReal)U.uReal.value=1;
   try{setHighlight([]);}catch(e){}
+  /* 20 Dec 10:22 owner: appearance, stage list and panel sections back to default too */
+  try{ui.colorBy='component';cbs.value='component';fws.value='clear';fws.onchange();if(typeof stsel!=='undefined')stsel.value='finished';for(const [d,o] of DET0)d.open=o;}catch(e){}
   const r=_m2(m,false);
   if(m==='structural'){const h=document.getElementById('rbHome');if(h)h.click();}
   return r;};}
