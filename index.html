@@ -3000,7 +3000,7 @@ const STDW_CAP=' · Std height windows: 3\'-6" sill to the full-height windows o
  const b=el('button',null,'Structural – std height window');b.type='button';b.dataset.v='structstd';b.onclick=()=>{const k=ui.mode==='structural';ui.win='std';setMode('structural',k);};sb.before(b);
  const ts=mtabs.querySelector('button[data-v="structural"]');ts.textContent='Str – full';ts.onclick=()=>{const k=ui.mode==='structural';ui.win='full';setMode('structural',k);window.scrollTo({top:0,behavior:'smooth'});};
  const t=el('button',null,'Str – std');t.type='button';t.dataset.v='structstd';t.onclick=()=>{const k=ui.mode==='structural';ui.win='std';setMode('structural',k);window.scrollTo({top:0,behavior:'smooth'});};ts.before(t);
- const st2=document.createElement('style');st2.textContent='#ui55 .seg55.stdMode55>button[data-v="plumbing"]{grid-column:span 2}';document.head.append(st2);
+ const st2=document.createElement('style');st2.textContent='#ui55 .seg55.stdMode55>button[data-v="plumbing"],#ui55 .seg55.stdMode55>button[data-v="staging"]{grid-column:span 1!important}';   /* 19 Dec 13:46: plumbing and staging side by side */document.head.append(st2);
  const _s=syncUI;syncUI=function(){_s();if(ui.mode==='structural'){if(ui.win==='std')setActive(modeSeg,'structstd');caption.textContent+=ui.win==='std'?' · Std height windows (brick and sill band at 3\'-6")':' · Full height windows (brick and sill band at 1\'-0")';}};
  const _d=syncDup;syncDup=function(){_d();if(ui.mode==='structural'&&ui.win==='std')setActive(mtabs,'structstd');};}
 {const _a=apply;apply=function(){STDW.set(ui.mode==='staging'||(ui.mode==='architectural'&&ui.win==='std')?'std':'full');BRKW.set(ui.mode!=='staging'&&ui.win==='full'?'full':'std');return _a.apply(this,arguments);};}
