@@ -2474,7 +2474,7 @@ caption.after(rbRow);
 rbc.onchange=()=>{ui.rb=rbc.checked;syncUI();apply();if(ui.rb)frame('iso');else setView();};
 const ST2LEV={Foundation:['foundation'],GF:['BASE','GF'],Roof:['RF','MR','MRR']};
 let lastKey=null;
-HOOK.sync=()=>{const on=HOOK.rbOn();rbRow.hidden=ui.mode!=='structural';rbc.checked=!!ui.rb;rbPanel.hidden=!on;document.querySelector('main').classList.toggle('rb',on);G.visible=on;
+HOOK.sync=()=>{const on=HOOK.rbOn();rbRow.hidden=true;rbc.checked=!!ui.rb;rbPanel.hidden=!on;document.querySelector('main').classList.toggle('rb',on);G.visible=on;
  if(!on){if(!ui.measure)card.hidden=card.hidden;lastKey=null;return;}
  const key=ui.floor+'|'+ui.sub.structural;if(key===lastKey||!rbReady){lastKey=key;return;}lastKey=key;
  let ls;if(ui.floor!=='all')ls=ST2LEV[ui.floor]||[ui.floor];
@@ -3063,6 +3063,21 @@ window.nmRbWin=RBF;
 if(ui.mode==='structural'&&!/(^|-)walls(-|$)/.test((location.hash||'').toLowerCase().replace('#','')))ui.frameOnly=true;
 {let n=0;const rbw=()=>{if(HOOK.setWall){if(ui.mode==='structural')HOOK.setWall(ui.frameOnly?'N':NM_VAR.opt);markRbW();}else if(++n<120)setTimeout(rbw,500);};rbw();}
 {const _m=setMode;setMode=function(m,keep){const p=ui.mode;if(m==='structural'&&p!=='structural'){ui.frameOnly=true;ui.rb=true;const c=[...document.querySelectorAll('input[type=checkbox]')].find(x=>x.parentElement&&/Reinforcement — bars/.test(x.parentElement.textContent));if(c)c.checked=true;}else if(m!=='structural'&&p==='structural')ui.frameOnly=false;if(HOOK.setWall)HOOK.setWall(ui.frameOnly?'N':NM_VAR.opt);const r=_m(m,keep);if(typeof markRbW==='function')markRbW();return r;};}
+// 20 Dec 08:51 (owner): a main tab always opens on that selection's default view
+{const SUB0={architectural:'real',structural:'all',plumbing:'all',staging:'stages'},GH0={architectural:false,structural:false,plumbing:true,staging:false};
+ let tabReset=false;const arm=e=>{if(e.target&&e.target.closest&&e.target.closest('button'))tabReset=true;};
+ modeSeg.addEventListener('click',arm,true);mtabs.addEventListener('click',arm,true);
+ const _m2=setMode;setMode=function(m,keep){if(!tabReset)return _m2(m,keep);tabReset=false;
+  ui.gates[m]=defaultGates(m==='staging'?'architectural':m);if(SUB0[m])ui.sub[m]=SUB0[m];if(m in GH0)ui.ghost[m]=GH0[m];
+  Object.assign(ui,{floor:'all',framing:'whole',view:'perspective',dir:'NW',edir:'N',planAngle:'3d',planDisplay:'model',section:'section_a',sectionDisplay:'model',openTop:false,box:null,stage:'finished',finding:null});
+  if(m==='structural'){ui.frameOnly=true;ui.rb=true;}else ui.frameOnly=false;
+  if(m==='staging'&&window.nmStaging)window.nmStaging.f=0;
+  if(m==='architectural'&&typeof U!=='undefined'&&U.uReal)U.uReal.value=1;
+  try{setHighlight([]);}catch(e){}
+  const r=_m2(m,false);
+  if(m==='structural'){const h=document.getElementById('rbHome');if(h)h.click();}
+  return r;};}
+
 {const _h=nmHash;nmHash=function(){_h();try{if(document.getElementById('loading'))return;if(ui.mode==='structural'&&!ui.frameOnly&&!/-walls/.test(location.hash))history.replaceState(history.state,'',location.hash+'-walls');}catch(e){}};}
 {const _a=apply;apply=function(){STDW.set(ui.mode==='staging'||(ui.mode==='architectural'&&ui.win==='std')?'std':'full');BRKW.set(ui.mode!=='staging'&&ui.win==='full'?'full':'std');return _a.apply(this,arguments);};}
 {const _s=syncUI;syncUI=function(){_s();if(ui.mode==='architectural'&&ui.win==='std'){setActive(modeSeg,'archstd');caption.textContent+=STDW_CAP;}else if(ui.mode==='architectural')caption.textContent+=' · Full height windows';};}
