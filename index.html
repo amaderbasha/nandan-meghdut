@@ -327,7 +327,7 @@ main.lp{grid-template-columns:280px minmax(0,1fr) 326px}#lpPanel{padding:12px;ma
 <details class="top55" hidden><summary>Views</summary><div class="content55"><div class="control-grid" id="rbPresets"></div></div></details>
 <details class="top55" open><summary>Floors</summary><div class="content55">
  <div class="rbFloors"><div class="rbStrip" id="rbStrip"></div>
-  <div class="rbFside"><button class="small55" id="rbUp" aria-label="One floor up">▲ Up</button><button class="small55" id="rbDn" aria-label="One floor down">▼ Down</button><button class="small55" id="rbAll">All</button>
+  <div class="rbFside"><button class="small55" id="rbUp" aria-label="One floor up" hidden>▲ Up</button><button class="small55" id="rbDn" aria-label="One floor down" hidden>▼ Down</button><button class="small55" id="rbAll">All</button>
    <span class="hint55">Tick one floor to show it alone, or All for every floor.</span></div></div></div></details>
 <details class="top55" open><summary>Plan</summary><div class="content55">
  <svg id="rbPlan" role="img" aria-label="Key plan: click a grid line, a bay or a column"></svg>
@@ -1899,7 +1899,7 @@ function section(title,open,isNew){const d=el('details','top55');if(open)d.open=
 const comp=section('Building components',true);
 const compBtns=el('div','inline55');const showAll=el('button','small55','Show all'),collapse=el('button','small55','Collapse groups');compBtns.append(showAll,collapse);comp.append(compBtns);
 showAll.onclick=()=>{for(const l of LEAVES.keys())ui.gates[ui.mode][l]=true;apply();};collapse.onclick=()=>{comp.querySelectorAll('details.cGrp').forEach(d=>d.open=false);};
-const ctxRow=el('label','leaf55');const ctxc=el('input');ctxc.type='checkbox';ctxc.onchange=()=>{ui.ghost[ui.mode]=ctxc.checked;apply();};ctxRow.append(ctxc,document.createTextNode('Translucent context — show the other disciplines as ghosts'));comp.append(ctxRow);
+const ctxRow=el('label','leaf55');const ctxc=el('input');ctxc.type='checkbox';ctxc.onchange=()=>{ui.ghost[ui.mode]=ctxc.checked;apply();};ctxRow.append(ctxc,document.createTextNode('Translucent context — show the other disciplines as ghosts'));/* 20 Dec 10:09 owner: tick box removed */
 const tree=el('div','tree55');comp.append(tree);
 comp.append(el('p','hint55','Open a group for its components. Master switches retain child selections. NEW marks the structural model, the toilet ceiling slabs and the plumbing.'));
 const nodeEls=[];
@@ -3091,8 +3091,8 @@ if(ui.mode==='structural'&&!/(^|-)walls(-|$)/.test((location.hash||'').toLowerCa
  const hW=document.createComment('wallRow'),hP=document.createComment('plumbSeg');wallRow.parentNode.insertBefore(hW,wallRow);pseg.parentNode.insertBefore(hP,pseg);
  const pBox=el('div','rev55');pBox.append(el('div','fgrp55','Systems'));
  const fl=el('details','top55');fl.open=true;const fs=el('summary');fs.append(document.createTextNode('Floors'));fl.append(fs);const fc=el('div','content55');fl.append(fc);
- const fWrap=el('div','rbFloors'),strip=el('div','rbStrip'),side=el('div','rbFside');fWrap.append(strip,side);fc.append(fWrap);
- const bU=el('button','small55','▲ Up'),bD=el('button','small55','▼ Down');bU.type=bD.type='button';bU.onclick=()=>up.click();bD.onclick=()=>dn.click();side.append(bU,bD);
+ const fWrap=el('div','rbFloors'),strip=el('div','rbStrip'),side=el('div','rbFside');fWrap.append(strip);fc.append(fWrap);
+ const bU=el('button','small55','▲ Up'),bD=el('button','small55','▼ Down');bU.type=bD.type='button';bU.onclick=()=>up.click();bD.onclick=()=>dn.click();/* 20 Dec 10:09 owner: Up / Down removed */
  const pick=v=>{fsel.value=v;fsel.onchange();};
  function drawF(){strip.textContent='';const k=ui.mode==='architectural'?'arch':'all';const O=FOPT[k].slice();const all=ui.floor==='all';
   const row=(v,lab,on)=>{const r=el('div','rbFrow'+(v==='all'?' rbFall':'')+(on&&v!=='all'?' on':''));const c=document.createElement('input');c.type='checkbox';c.checked=on;
