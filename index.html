@@ -3154,6 +3154,8 @@ if(ui.mode==='structural'&&!/(^|-)walls(-|$)/.test((location.hash||'').toLowerCa
   try{setHighlight([]);}catch(e){}
   /* 20 Dec 10:22 owner: appearance, stage list and panel sections back to default too */
   try{ui.colorBy='component';cbs.value='component';fws.value='clear';fws.onchange();if(typeof stsel!=='undefined')stsel.value='finished';for(const [d,o] of DET0)d.open=o;}catch(e){}
+  /* 20 Dec 12:27 owner: key-plan section box back to the whole model */
+  try{for(const ax of ['X','S','Z']){rngs[ax][0].value=RANGE[ax][0];rngs[ax][1].value=RANGE[ax][1];}readBox();}catch(e){}
   const r=_m2(m,false);
   if(m==='structural'){const h=document.getElementById('rbHome');if(h)h.click();}
   return r;};}
